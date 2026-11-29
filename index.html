@@ -363,6 +363,8 @@
   /* ---------- privacy + footer ---------- */
   .privacy-note { color: var(--muted); max-width: none; }
   .privacy-note a { color: var(--accent); }
+  .privacy-note h3 { color: var(--text, inherit); font-size: 1.05rem; margin: 1.4em 0 0.3em; }
+  .privacy-note p { margin: 0 0 0.6em; }
   footer {
     margin-top: clamp(60px, 9vw, 90px);
     border-top: 1px solid var(--panel-edge);
@@ -573,11 +575,12 @@
       <details>
         <summary>What do you do with my data?</summary>
         <div class="a">
-          <p>The short version: nothing leaves your phone that you didn't ask for. There are no accounts,
-          we don't collect personal data, and we never sell anything about you.</p>
-          <p>The only thing ever sent out is when you opt into live weather — then your <b>approximate
-          city</b> (estimated from your connection, or picked by you) goes out to fetch a forecast, and
-          nothing more. Full details are in the <a href="#privacy">Privacy</a> section below.</p>
+          <p>The short version: there are no accounts, your photos never leave your phone, and we never
+          sell anything about you.</p>
+          <p>Your <b>approximate city</b> (estimated from your connection, or picked by you) is used for the
+          sun and, in the slideshow, the weather forecast. The ads in Settings are served by Unity LevelPlay,
+          which uses your phone's advertising ID like most free apps. Full details are in the
+          <a href="#privacy">Privacy</a> section below.</p>
         </div>
       </details>
 
@@ -814,14 +817,74 @@
 
   <section id="privacy">
     <p class="kicker display">Privacy</p>
-    <h2 class="display">Privacy, in plain words</h2>
-    <p class="privacy-note">WanderScene wallpapers don’t collect personal data and never sell anything about
-    you. Optional live weather uses your approximate city — estimated from your internet connection, or
-    picked by you from a list — solely to fetch a forecast. The optional <b>“Local”</b> mode uses your
-    phone's coarse (city-level) location instead: Android asks for the location permission <em>only if
-    you turn it on</em>, it's used only for weather and sunrise/sunset, and nothing is stored off your
-    device or shared. Ads in the Settings screens are served by Unity&nbsp;Ads under their own policy.
-    <em>The full privacy policy will live on this page.</em></p>
+    <h2 class="display">Privacy Policy</h2>
+    <div class="privacy-note">
+    <p><em>Effective November 29, 2026.</em> This policy covers the WanderScene live wallpaper apps on
+    Google Play, including <b>WanderScene 3D Slideshow</b> and <b>WanderScene Koi Pond</b>. In plain words:
+    we don’t run accounts, we don’t have our own servers that collect your data, and we never sell
+    anything about you. The parts below explain the few things that do leave your phone, and why.</p>
+
+    <h3>Your photos</h3>
+    <p>Photos you pick for a wallpaper (the slideshow, or the reflection and floating photos in Koi Pond)
+    are copied into the app’s own storage on your phone so the wallpaper can show them. They are never
+    uploaded or shared. Uninstalling the app deletes them.</p>
+
+    <h3>Location</h3>
+    <p>To place the sun, set day and night, and (in the slideshow) fetch live weather, the app uses your
+    approximate city. By default it is estimated from your internet connection (IP address) by the lookup
+    service freeipapi.com, or you can pick your city from a list. The optional <b>“Local”</b> mode uses
+    your phone’s coarse (city-level) location instead: Android asks for the location permission <em>only
+    if you turn it on</em>. Your location is used on your phone and is not stored on any server of ours.</p>
+
+    <h3>Weather (WanderScene 3D Slideshow)</h3>
+    <p>Live weather sends your approximate location (rounded coordinates) to a forecast service — MET
+    Norway, the U.S. National Weather Service (weather.gov) or Open-Meteo — to get the forecast. Nothing
+    else about you is sent. WanderScene Koi Pond has no weather and does not do this.</p>
+
+    <h3>Ads</h3>
+    <p>The apps are free and show ads in the Settings screens, plus optional “watch a video” rewards. Ads
+    are served by <b>Unity LevelPlay</b> and the ad networks it works with. To show and measure ads and to
+    prevent fraud, these companies may collect your device’s advertising ID, device and app information
+    (such as phone model, Android version, language and IP address) and how you interact with the ads, and
+    may use it for personalized advertising. This is governed by their own policies, including the
+    <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Unity
+    Game Player and App User Privacy Policy</a>. You can reset or delete your advertising ID, or opt out of
+    personalized ads, in your phone’s Settings &gt; Privacy &gt; Ads.</p>
+
+    <h3>Purchases</h3>
+    <p>Items you buy in the apps (such as fish food in Koi Pond) are paid through <b>Google Play</b>. Google
+    handles your payment details; we never see them. We only receive confirmation that a purchase was made,
+    so the app can deliver it. See the
+    <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+
+    <h3>Backup</h3>
+    <p>Android may back up the app’s data (your settings, and in Koi Pond your koi, their names and
+    progress) to your own Google account, so it comes back on a new phone or after a reinstall. That backup
+    is made and stored by Google under your account, not by us, and you can turn it off in your phone’s
+    backup settings.</p>
+
+    <h3>Notifications</h3>
+    <p>Reminders (for example about your koi pond) and update notices are created on your phone. You can
+    turn them off in the app’s Settings or in Android’s notification settings.</p>
+
+    <h3>Downloads</h3>
+    <p>The apps download optional content (text packs, and in the slideshow an on-device photo-depth model)
+    from this website. Nothing about you is sent with these beyond what any web request carries (such as
+    your IP address).</p>
+
+    <h3>Children</h3>
+    <p>The apps are not directed to children under 13, and we do not knowingly collect personal information
+    from children.</p>
+
+    <h3>Your choices and deleting data</h3>
+    <p>There is no account. Everything the app stores (settings, photos, your koi) stays on your phone and
+    is removed when you uninstall the app. Cloud saves can be deleted from your Google Play Games account.
+    For data held by ad networks, use your phone’s ad settings above or the networks’ own policies.</p>
+
+    <h3>Changes and contact</h3>
+    <p>If this policy changes, the new version will be posted on this page with a new effective date.
+    Questions: <a href="mailto:support@wanderscene.com">support@wanderscene.com</a>.</p>
+    </div>
   </section>
 </main>
 
