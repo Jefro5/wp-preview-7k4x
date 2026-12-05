@@ -5,7 +5,12 @@
 <!-- TESTING PHASE: remove the robots meta below when wanderscene.com goes live for real -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%230B0F17'/><circle cx='55' cy='48' r='22' fill='%237CD6E6'/><circle cx='64' cy='41' r='19' fill='%230B0F17'/><circle cx='32' cy='32' r='4' fill='%23F0B77B'/><circle cx='70' cy='68' r='2.5' fill='%23F0B77B'/></svg>">
-<title>WanderScene — Living Wallpapers for Android</title>
+<title>WanderScene Koi Live Wallpaper — a living koi pond for Android</title>
+<meta name="description" content="WanderScene Koi Live Wallpaper: a living, interactive koi pond on your Android home screen. Feed your koi, grow your pond, raise rare babies and make it yours with your own photos.">
+<!-- 2026-12-01 site review: Koi Pond front and center; the slideshow app is "coming soon". -->
+<!-- Play link format (official): https://play.google.com/store/apps/details?id=<package>
+     per https://developer.android.com/distribute/marketing-tools/linking-to-google-play -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
@@ -109,17 +114,27 @@
   .wordmark strong { font-weight: 700; }
   .wordmark small, .wordmark i { font-size: 0.83em; vertical-align: 0.15em; }
   .wordmark i { font-style: normal; color: var(--amber); }
+  /* ™ in the brand amber (was an amber period, 2026-12-01): small and raised, like a trademark mark */
+  .wordmark i.tm { font-family: "Segoe UI", system-ui, sans-serif; font-size: 0.42em; vertical-align: 1.15em; margin-left: 0.08em; }
   nav .links { display: flex; gap: clamp(14px, 3vw, 30px); }
   nav .links a {
     color: var(--muted); text-decoration: none; font-size: 0.82rem;
     text-transform: uppercase; letter-spacing: 0.14em;
   }
   nav .links a:hover, nav .links a:focus-visible { color: var(--accent); }
+  nav .links a { white-space: nowrap; }
+  /* phones: the links get their own row under the logo and scroll sideways instead of running off the screen */
+  @media (max-width: 760px) {
+    nav { flex-wrap: wrap; row-gap: 8px; padding-top: 10px; padding-bottom: 8px; }
+    nav .links { width: 100%; overflow-x: auto; scrollbar-width: none; gap: 20px; padding-bottom: 2px; }
+    nav .links::-webkit-scrollbar { display: none; }
+    nav .links a { font-size: 0.8rem; color: var(--text); opacity: .85; }
+  }
 
   /* ---------- hero ---------- */
   header {
     position: relative; overflow: hidden;
-    padding: clamp(72px, 12vw, 130px) clamp(18px, 5vw, 48px) clamp(56px, 9vw, 100px);
+    padding: clamp(28px, 4vw, 48px) clamp(18px, 5vw, 48px) clamp(20px, 3vw, 36px);
     background:
       radial-gradient(1100px 480px at 78% -10%, var(--hero-glow-1), transparent 60%),
       radial-gradient(700px 380px at 12% 110%, var(--hero-glow-2), transparent 65%),
@@ -142,10 +157,21 @@
   .hbg.b0 { background: linear-gradient(165deg, #7db6e8, #cfe6f6 55%, #8fcf7a); }
   .hbg.b1 { background: linear-gradient(165deg, #f2ad6c, #b5567a 58%, #35284d); }
   .hbg.b2 { background: linear-gradient(180deg, #0b1830, #143056 55%, #1d3c2b); }
+  .hbg.b4 { background: linear-gradient(180deg, #0b1830, #143056 55%, #1d3c2b); }
+  .hbg.b3 { background: linear-gradient(165deg, #7db6e8, #cfe6f6 55%, #8fcf7a); }
   .hero-inner { position: relative; max-width: 860px; margin: 0 auto; }
   .eyebrow {
-    color: var(--accent); font-size: 0.78rem; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.28em; margin: 0 0 18px;
+    color: var(--accent); font-size: 0.9rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.2em; margin: 0 0 18px; line-height: 1.6;
+  }
+  .eyebrow .eb-name, .eyebrow .eb-plat { white-space: nowrap; }
+  .eyebrow .eb-plat { color: var(--text); }
+  .eyebrow .eb-sep { color: var(--muted); margin: 0 0.2em; }
+  /* narrow screens: the app name on one line, FOR ANDROID on the next (never split mid-phrase) */
+  @media (max-width: 560px) {
+    .eyebrow { font-size: 0.8rem; letter-spacing: 0.14em; }
+    .eyebrow .eb-sep { display: none; }
+    .eyebrow .eb-plat { display: block; }
   }
   h1 {
     margin: 0 0 20px; font-weight: 700;
@@ -171,7 +197,7 @@
   .carousel { position: relative; width: 100%; -webkit-user-select: none; user-select: none; }
   /* Vertical padding gives the tilted/leaning phone room so overflow:hidden (needed to clip the side
      slides horizontally) doesn't cut off its bottom corner. */
-  .carousel-viewport { overflow: visible; cursor: grab; touch-action: pan-y; padding: 70px 4px; }
+  .carousel-viewport { overflow: visible; cursor: grab; touch-action: pan-y; padding: 40px 4px; }
   .carousel-viewport.dragging { cursor: grabbing; }
   .carousel-track { display: grid; }
   .carousel-slide {
@@ -197,6 +223,21 @@
   .phone-screen video, .phone-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
   .carousel-slide.sc1 .phone-screen { background: linear-gradient(165deg, #f2ad6c, #b5567a 58%, #35284d); }
   .carousel-slide.sc2 .phone-screen { background: linear-gradient(180deg, #0b1830, #143056 55%, #1d3c2b); }
+  .carousel-slide.sc4 .phone-screen { background: linear-gradient(180deg, #0b1830, #143056 55%, #1d3c2b); }
+  .carousel-slide.sc3 .phone-screen { background: linear-gradient(165deg, #7db6e8, #cfe6f6 55%, #8fcf7a); }
+  /* "Coming soon" ribbon across the slideshow phone's corner */
+  .soon-ribbon {
+    position: absolute; z-index: 2; top: 22px; right: -38px; transform: rotate(35deg);
+    width: 150px; text-align: center; padding: 5px 0;
+    background: var(--amber); color: #1a1206; font-size: 0.66rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  }
+  /* the caption under the phones, swapped with each slide */
+  .carousel-caption {
+    margin: 18px auto 0; max-width: 30ch; min-height: 3.2em; text-align: center;
+    color: var(--text); font-size: 1rem; line-height: 1.45; transition: opacity .35s ease;
+  }
+  .carousel-caption.fading { opacity: 0; }
   .carousel-dots { display: flex; gap: 9px; justify-content: center; margin-top: 22px; }
   .carousel-dots button {
     width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%;
@@ -249,7 +290,7 @@
   main { max-width: 860px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px) 40px; }
   section { padding-top: clamp(56px, 9vw, 90px); }
   .kicker {
-    color: var(--accent); font-size: 0.75rem; font-weight: 600;
+    color: var(--accent); font-size: 0.82rem; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.26em; margin: 0 0 10px;
   }
   h2 {
@@ -257,6 +298,43 @@
     font-size: clamp(1.45rem, 3.4vw, 2rem); letter-spacing: -0.01em; text-wrap: balance;
   }
   p { max-width: 62ch; }
+
+  /* ---------- Koi Pond features ---------- */
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .feature {
+    background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 16px;
+    box-shadow: var(--shadow); padding: 20px 22px;
+  }
+  /* cropped app screenshot across the top of a feature card */
+  .feat-img { position: relative; margin: -20px -22px 16px; border-radius: 15px 15px 0 0; overflow: hidden; aspect-ratio: 16 / 9; }
+  .feat-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .feat-img::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(transparent, var(--panel)); }
+  .feat-tod { position: absolute; z-index: 1; left: 0; right: 0; bottom: 6px; display: grid; grid-template-columns: repeat(4, 1fr);
+    text-align: center; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+  /* drawn graphics in place of a screenshot (Golden Koi "?", battery) */
+  .feat-img.feat-art { display: grid; place-items: center; }
+  .feat-img.feat-art svg { width: 100%; height: 100%; display: block; }
+  .feat-gold { background: radial-gradient(60% 75% at 50% 50%, #3a2a0c, #15120c 70%, #0e1018); }
+  .feat-batt { background: radial-gradient(60% 75% at 50% 50%, #0f3320, #0d1a14 70%, #0e1018); }
+  .feat-gold .spk { transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .feat-gold .spk { animation: none; opacity: .9; } }
+  .feature h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--text); }
+  .feature p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .feature b { color: var(--text); }
+  .soon-card {
+    margin-top: 34px; padding: 20px 22px; border-radius: 16px;
+    background: color-mix(in srgb, var(--amber) 8%, var(--panel));
+    border: 1px solid color-mix(in srgb, var(--amber) 30%, var(--panel-edge));
+  }
+  .soon-card { display: flex; gap: 20px; align-items: center; }
+  .soon-card .soon-img { flex: 0 0 auto; width: 120px; height: auto; aspect-ratio: 9 / 11; border-radius: 12px; object-fit: cover;
+    box-shadow: 0 6px 18px rgba(0,0,0,.4); border: 1px solid color-mix(in srgb, var(--amber) 30%, var(--panel-edge)); }
+  /* phones: picture above the text so the text keeps the full card width */
+  @media (max-width: 480px) { .soon-card { flex-direction: column; align-items: flex-start; gap: 14px; } .soon-card .soon-img { width: 110px; } }
+  .soon-card .kicker { color: var(--amber); margin-bottom: 6px; }
+  .soon-card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .soon-card p:last-child { margin: 0; color: var(--muted); }
 
   /* ---------- FAQ accordion ---------- */
   .faq { display: flex; flex-direction: column; gap: 12px; }
@@ -290,6 +368,12 @@
     padding: clamp(26px, 5vw, 44px);
   }
   .support-card h2 { margin-bottom: 12px; }
+  .support-head { display: flex; align-items: center; gap: 18px; margin-bottom: 12px; }
+  .support-head h2 { margin: 0; line-height: 1.15; }
+  .support-icon { flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+    background: color-mix(in srgb, var(--accent) 16%, var(--panel)); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--panel-edge)); }
+  .support-icon svg { width: 36px; height: 36px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 480px) { .support-icon { width: 50px; height: 50px; } .support-icon svg { width: 28px; height: 28px; } }
   .support-card p { color: var(--muted); margin: 0 0 10px; }
   .support-card .btn-row { margin-top: 26px; }
   .tip {
@@ -389,8 +473,9 @@
 <body>
 
 <nav>
-  <a class="wordmark" href="#top"><img class="logo-mark" src="assets/images/logo.png" alt=""><span><b><strong>W</strong><small>ander</small></b><strong>S</strong><small>cene</small><i>.</i></span></a>
+  <a class="wordmark" href="#top"><img class="logo-mark" src="assets/images/logo.png" alt=""><span><b><strong>W</strong><small>ander</small></b><strong>S</strong><small>cene</small><i class="tm">™</i></span></a>
   <div class="links">
+    <a href="#features">Features</a>
     <a href="#download">Download</a>
     <a href="#faq">FAQ</a>
     <a href="#support">Support</a>
@@ -403,63 +488,142 @@
     <div class="hbg b0"></div>
     <div class="hbg b1"></div>
     <div class="hbg b2"></div>
+    <div class="hbg b4"></div>
+    <div class="hbg b3"></div>
   </div>
   <canvas id="stars" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow display">Living wallpapers for Android</p>
-      <h1 class="display">Wallpapers that live on your&nbsp;home&nbsp;screen.</h1>
-      <p class="hero-sub">Real weather. Real sunrise and sunset. Scenes that breathe while your phone
-        rests — and glide as you swipe between home screens.</p>
+      <p class="eyebrow display"><span class="eb-name">WanderScene Koi Live Wallpaper</span> <span class="eb-sep" aria-hidden="true">·</span> <span class="eb-plat">for&nbsp;Android</span></p>
+      <h1 class="display">A living koi pond on your&nbsp;home&nbsp;screen.</h1>
+      <p class="hero-sub">Koi that swim, notice your touch and grow as you feed them. Start with a few,
+        fill your pond with a full school that is the envy of all, and seek out the legendary Golden
+        Koi. Earn achievements that unlock new looks and make the pond yours with your own photos — an
+        interactive wallpaper that follows the real sun.</p>
       <div class="btn-row">
         <a class="btn btn-solid" href="#download">Get the app</a>
-        <a class="btn btn-ghost" href="#faq">Browse the FAQ</a>
+        <a class="btn btn-ghost" href="#features">See what's inside</a>
       </div>
     </div>
 
-    <div class="carousel" id="hero-carousel" aria-roledescription="carousel" aria-label="Wallpaper previews on a phone">
+    <div class="carousel" id="hero-carousel" aria-roledescription="carousel" aria-label="WanderScene apps on a phone">
       <div class="carousel-viewport">
         <div class="carousel-track">
-          <div class="carousel-slide sc0" role="group" aria-roledescription="slide" aria-label="Preview 1 of 3">
+          <div class="carousel-slide sc1" role="group" aria-roledescription="slide" aria-label="Koi Live Wallpaper: grow your pond" data-caption="Grow your pond — feed a koi to MAX and it brings a baby.">
             <div class="phone-tilt"><div class="phone"><div class="phone-screen">
-              <video autoplay muted loop playsinline preload="metadata" poster="assets/preview-1.jpg" aria-label="Living wallpaper preview 1">
-                <source src="assets/preview-1.webm" type="video/webm">
-                <source src="assets/preview-1.mp4" type="video/mp4">
-              </video>
-            </div></div></div>
-          </div>
-          <div class="carousel-slide sc1" role="group" aria-roledescription="slide" aria-label="Preview 2 of 3">
-            <div class="phone-tilt"><div class="phone"><div class="phone-screen">
-              <video autoplay muted loop playsinline preload="none" poster="assets/preview-2.jpg" aria-label="Living wallpaper preview 2">
+              <video muted loop playsinline preload="metadata" poster="assets/preview-2.jpg" aria-label="Feeding a koi to MAX size; an egg flies into the new-baby card">
                 <source src="assets/preview-2.webm" type="video/webm">
                 <source src="assets/preview-2.mp4" type="video/mp4">
               </video>
             </div></div></div>
           </div>
-          <div class="carousel-slide sc2" role="group" aria-roledescription="slide" aria-label="Preview 3 of 3">
+          <div class="carousel-slide sc2" role="group" aria-roledescription="slide" aria-label="Koi Live Wallpaper: your photo on the water" data-caption="Make it yours — your own photos reflected in the water.">
             <div class="phone-tilt"><div class="phone"><div class="phone-screen">
-              <video autoplay muted loop playsinline preload="none" poster="assets/preview-3.jpg" aria-label="Living wallpaper preview 3">
+              <video muted loop playsinline preload="none" poster="assets/preview-3.jpg" aria-label="A personal photo reflected on the pond's surface">
                 <source src="assets/preview-3.webm" type="video/webm">
                 <source src="assets/preview-3.mp4" type="video/mp4">
               </video>
             </div></div></div>
           </div>
+          <div class="carousel-slide sc4" role="group" aria-roledescription="slide" aria-label="Koi Live Wallpaper: glides as you swipe" data-caption="Swipe between home screens and the whole pond glides with you.">
+            <div class="phone-tilt"><div class="phone"><div class="phone-screen">
+              <video muted loop playsinline preload="none" poster="assets/preview-5.jpg" aria-label="Swiping between home screens while the pond pans">
+                <source src="assets/preview-5.webm" type="video/webm">
+                <source src="assets/preview-5.mp4" type="video/mp4">
+              </video>
+            </div></div></div>
+          </div>
+          <div class="carousel-slide sc3" role="group" aria-roledescription="slide" aria-label="WanderScene 3D Slideshow, coming soon" data-caption="Coming soon — WanderScene 3D Slideshow.">
+            <div class="phone-tilt"><div class="phone"><div class="phone-screen">
+              <video muted loop playsinline preload="none" poster="assets/preview-4.jpg" aria-label="WanderScene 3D Slideshow preview">
+                <source src="assets/preview-4.webm" type="video/webm">
+                <source src="assets/preview-4.mp4" type="video/mp4">
+              </video>
+              <span class="soon-ribbon">Coming soon</span>
+            </div></div></div>
+          </div>
         </div>
       </div>
+      <p class="carousel-caption" id="hero-caption" aria-live="polite"></p>
       <div class="carousel-dots" role="tablist" aria-label="Choose a preview"></div>
     </div>
   </div>
 </header>
 
 <main>
+  <section id="features">
+    <p class="kicker display">WanderScene Koi Live Wallpaper</p>
+    <h2 class="display">A wallpaper that comes alive</h2>
+    <div class="feature-grid">
+      <div class="feature"><div class="feat-img"><img src="assets/images/feat-interactive.jpg" alt="A koi swimming past lotus flowers, ripples spreading behind it" loading="lazy" width="640" height="360"></div><h3>Interactive</h3>
+        <p>Touch the water and it ripples. The koi notice — curious ones swim over, shy ones dart away.
+        Lily pads, lotus and sakura petals drift and bob on the surface.</p></div>
+      <div class="feature"><div class="feat-img"><img src="assets/images/feat-grow.jpg" alt="A koi card showing Professor Gills at MAX size, Adult, 60 cm" loading="lazy" width="640" height="360"></div><h3>Grow your pond</h3>
+        <p>The goal: a pond full of koi, every one grown to <b>MAX</b> — a pond to be the envy of all.
+        Feed your koi and watch them grow. A koi that reaches MAX size brings a new baby, every one a
+        surprise, and your pond gains room for more as it grows. Free fish food every day, and a streak
+        pot for seven days in a row.</p></div>
+      <div class="feature"><div class="feat-img feat-art feat-gold"><svg viewBox="0 0 320 180" role="img" aria-label="A golden sparkling question mark">
+          <defs>
+            <linearGradient id="gq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f5c542"/><stop offset="1" stop-color="#b9781a"/></linearGradient>
+            <radialGradient id="gglow"><stop offset="0" stop-color="#ffd25a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd25a" stop-opacity="0"/></radialGradient>
+            <path id="spk" d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z" fill="#fff6c8"/>
+          </defs>
+          <circle cx="160" cy="88" r="78" fill="url(#gglow)"/>
+          <text x="160" y="132" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="128"
+                fill="url(#gq)" stroke="#7a4d0e" stroke-width="2" style="filter: drop-shadow(0 0 10px rgba(255,200,80,.55))">?</text>
+          <g transform="translate(112 50) scale(1.6)"><use class="spk" href="#spk" style="animation-delay:0s"/></g>
+          <g transform="translate(216 40) scale(1.2)"><use class="spk" href="#spk" style="animation-delay:.5s"/></g>
+          <g transform="translate(210 124) scale(1.5)"><use class="spk" href="#spk" style="animation-delay:1.1s"/></g>
+          <g transform="translate(100 128) scale(1)"><use class="spk" href="#spk" style="animation-delay:1.7s"/></g>
+          <g transform="translate(244 84) scale(.8)"><use class="spk" href="#spk" style="animation-delay:.8s"/></g>
+          <g transform="translate(80 86) scale(.7)"><use class="spk" href="#spk" style="animation-delay:1.4s"/></g>
+          <g transform="translate(166 22) scale(.75)"><use class="spk" href="#spk" style="animation-delay:2s"/></g>
+          <g transform="translate(258 140) scale(.6)"><use class="spk" href="#spk" style="animation-delay:.3s"/></g>
+          <g transform="translate(62 140) scale(.55)"><use class="spk" href="#spk" style="animation-delay:2.2s"/></g>
+          <!-- glitter specks on the ? itself -->
+          <g fill="#fffbe6">
+            <circle class="spk" cx="148" cy="62" r="2.2" style="animation-delay:.2s"/>
+            <circle class="spk" cx="176" cy="74" r="1.8" style="animation-delay:1s"/>
+            <circle class="spk" cx="166" cy="96" r="2" style="animation-delay:1.6s"/>
+            <circle class="spk" cx="158" cy="124" r="2.4" style="animation-delay:.7s"/>
+            <circle class="spk" cx="140" cy="54" r="1.5" style="animation-delay:2.1s"/>
+          </g>
+        </svg></div><h3>The legendary Golden Koi</h3>
+        <p>Most babies are Common. Some are Rare or Epic. And once in a great while, one is the
+        <b>Golden Koi</b> — Legendary, the hardest koi of all to find, and the pride of any pond.
+        Will yours have one?</p></div>
+      <div class="feature"><div class="feat-img"><img src="assets/images/feat-achieve.jpg" alt="The What a Whopper! achievement: You grew a koi to 65 cm" loading="lazy" width="640" height="360"></div><h3>Achievements &amp; unlocks</h3>
+        <p>Milestones as your pond grows earn achievements, and each one unlocks something new to
+        choose — like a different pond bottom, or room for more koi.</p></div>
+      <div class="feature"><div class="feat-img"><img src="assets/images/feat-custom.jpg" alt="A coastal photo reflected in the pond water under a lotus flower" loading="lazy" width="640" height="360"></div><h3>Customizable</h3>
+        <p>Your own photos reflected in the water or floating on it, your own text, pond bottoms,
+        sakura and lotus colors, and how lively your koi are. Turn anything on or off.</p></div>
+      <div class="feature"><div class="feat-img"><img src="assets/images/feat-sun.jpg" alt="The same flowers at dawn, noon, dusk and night" loading="lazy" width="640" height="360"><div class="feat-tod" aria-hidden="true"><span>Dawn</span><span>Noon</span><span>Dusk</span><span>Night</span></div></div><h3>Follows the real sun</h3>
+        <p>Sunrise, daylight, sunset and night follow the real sun where you are — or set your own
+        times.</p></div>
+      <div class="feature"><div class="feat-img feat-art feat-batt"><svg viewBox="0 0 320 180" role="img" aria-label="A green, fully charged battery">
+          <defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ff0a0"/><stop offset="1" stop-color="#22b45a"/></linearGradient></defs>
+          <g style="filter: drop-shadow(0 0 12px rgba(80,230,130,.45))">
+            <rect x="92" y="58" width="128" height="64" rx="12" fill="none" stroke="#5fe08e" stroke-width="6"/>
+            <rect x="224" y="76" width="10" height="28" rx="3" fill="#5fe08e"/>
+            <rect x="101" y="67" width="34" height="46" rx="5" fill="url(#bg1)"/>
+            <rect x="139" y="67" width="34" height="46" rx="5" fill="url(#bg1)"/>
+            <rect x="177" y="67" width="34" height="46" rx="5" fill="url(#bg1)"/>
+          </g>
+        </svg></div><h3>Light on battery</h3>
+        <p>The pond only runs while you can see it. Want to save even more battery? Choose a lower
+        quality setting any time.</p></div>
+    </div>
+  </section>
+
   <section id="download">
     <p class="kicker display">Get the app</p>
-    <h2 class="display">Download</h2>
-    <p style="color: var(--muted); margin: 0 0 26px; max-width: none;">Living wallpapers for Android 8.0
-      and newer — real weather, real sunrise and sunset, scenes that breathe. Free to try, with an
-      optional one-time Remove&nbsp;Ads.</p>
-    <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.LiveImage.JDP_Beta_LWP"
-       target="_blank" rel="noopener" aria-label="Get it on Google Play">
+    <h2 class="display">Download WanderScene Koi Live Wallpaper</h2>
+    <p style="color: var(--muted); margin: 0 0 26px; max-width: none;">For Android 8.0 and newer. Free,
+      with optional fish food packs and ads in the Settings screens only — never on your wallpaper.</p>
+    <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.wanderscene.koipond"
+       target="_blank" rel="noopener" aria-label="Get WanderScene Koi Live Wallpaper on Google Play">
       <svg viewBox="0 0 40 44" role="img" aria-hidden="true">
         <defs>
           <linearGradient id="gp-tri" x1="4" y1="3" x2="36" y2="41" gradientUnits="userSpaceOnUse">
@@ -475,6 +639,16 @@
     </a>
     <p class="gp-note">Rolling out on Google Play soon — this button goes live the moment the app
       publishes.</p>
+
+    <div class="soon-card">
+      <img class="soon-img" src="assets/images/soon-slideshow.jpg" alt="WanderScene 3D Slideshow: a baby photo under a sunny, partly cloudy sky" loading="lazy" width="360" height="400">
+      <div>
+      <p class="kicker display">Coming soon</p>
+      <h3>WanderScene 3D Slideshow</h3>
+      <p>Your own photos as a living 3D slideshow on your home screen, with real weather and the real
+      sunrise and sunset.</p>
+      </div>
+    </div>
   </section>
 
   <section id="faq">
@@ -494,9 +668,9 @@
       <details open>
         <summary>How do I set the live wallpaper?</summary>
         <div class="a">
-          <p>Tap the app's icon — it opens a wallpaper preview right away. On the preview screen, tap
-          <b>Set&nbsp;wallpaper</b> and choose <b>Home screen</b> (or Home and lock screen). That's it —
-          the app then opens its Settings so you can start customizing.</p>
+          <p>Tap the app's icon — it opens a wallpaper preview right away. Tap <b>Set&nbsp;wallpaper</b>
+          and choose <b>Home screen</b> (or Home and lock screen). The app then opens its Settings so you
+          can meet your koi.</p>
           <p>You can also get there the Android way: long-press an empty spot on your home screen →
           <span class="path">Wallpaper &amp; style</span> → find the app under live wallpapers.</p>
         </div>
@@ -505,70 +679,131 @@
       <details>
         <summary>How do I open the wallpaper's settings?</summary>
         <div class="a">
-          <p>Tap the small floating <b>settings button</b> on your home screen wallpaper (you can move
-          it, or hide it, from within Settings). You can also open the wallpaper preview and tap the
-          gear icon in the corner.</p>
+          <p>Tap the small floating <b>settings button</b> on your home screen, or tap the app's icon.
+          You can move or hide the button, or add an app launcher icon to your home screen instead, under
+          <span class="path">Settings → APP → Settings Button</span>.</p>
         </div>
       </details>
 
       <details>
-        <summary>Can I use my own photo?</summary>
+        <summary>What is the goal?</summary>
         <div class="a">
-          <p>Yes. Open <span class="path">Settings → CUSTOMIZE</span>, turn on <b>Custom Photo</b>, then
-          tap <b>SET PHOTO</b> and pick an image from your gallery. The photo becomes part of the scene.</p>
+          <p>To grow the fullest, finest pond you can: every koi slot filled, every koi grown to
+          <b>MAX</b> size — and, if luck is with you, the legendary <b>Golden Koi</b> swimming among them.
+          You start with a few koi. Feeding them brings babies, and achievements open more room, until
+          your pond is the envy of all.</p>
+          <p>There is no rush and nothing to lose. It is your wallpaper first; the pond grows at your pace.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I grow my pond?</summary>
+        <div class="a">
+          <p>On the <span class="path">HOME</span> tab, tap a koi under <b>Your Koi</b> to pick it, then tap
+          <b>FEED</b>. Each scoop of fish food helps it grow. When a koi reaches <b>MAX</b> size it brings a
+          new baby to your pond — and the baby swims up to say hi on your home screen.</p>
+          <p>If a release leaves no koi that can still grow, an egg appears instead and hatches in a day or three.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Where do I get fish food?</summary>
+        <div class="a">
+          <p>Three ways, all on the <span class="path">HOME</span> tab: a <b>free scoop every day</b>
+          (claim 7 days in a row to open the streak pot, worth up to 30 scoops), <b>watch a short video</b>
+          for a scoop, or <b>buy a bag</b> of fish food if you'd like to grow your pond faster.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What are Rare, Epic and Legendary koi?</summary>
+        <div class="a">
+          <p>Every baby is a surprise. Most koi are Common, some are Rare or Epic, and the Golden Koi is
+          Legendary — very hard to find. Rarer koi can grow bigger, are more likely to have rare babies,
+          and give back more food if you release them.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What are achievements and unlocks?</summary>
+        <div class="a">
+          <p>As your pond grows you reach milestones. Each one earns an achievement, and many unlock
+          something new to choose in Settings, such as another pond bottom. Tap a locked choice to see
+          how to unlock it.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>My pond is full. What now?</summary>
+        <div class="a">
+          <p>Pick an adult koi and tap <b>RELEASE</b> to make room. You get fish food back — rarer koi give
+          back more. Babies can't be released.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Can I rename my koi?</summary>
+        <div class="a">
+          <p>Yes. Pick a koi on the <span class="path">HOME</span> tab, then tap its name.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Can I put my own photo in the pond?</summary>
+        <div class="a">
+          <p>Yes. Open <span class="path">Settings → SCENE → Custom Photos</span>, turn on
+          <b>Show Photos</b>, then tap <b>SET PHOTOS</b> (or <b>ADD PHOTOS</b>, or <b>USE FOLDER</b> for a whole
+          folder). Under <b>PHOTO</b> choose <b>Water Reflection</b> or <b>Floating</b>. Several photos take
+          turns — set how often under <b>CHANGE PHOTO EVERY</b>.</p>
           <p>If a photo won't set, it's almost always a very large image or one still downloading from an
-          online source — try a photo already saved on the phone, or one straight from your camera.</p>
+          online source — try a photo already saved on the phone.</p>
         </div>
       </details>
 
       <details>
-        <summary>How do I reset the photo back to the default?</summary>
+        <summary>How do I go back to no photo?</summary>
         <div class="a">
-          <p>In <span class="path">Settings → CUSTOMIZE</span>, with Custom Photo on, tap
-          <b>RESET&nbsp;PHOTO</b>. It restores the scene's original artwork in one tap — no reinstall
-          needed.</p>
+          <p>In <span class="path">Settings → SCENE → Custom Photos</span>, tap <b>RESET&nbsp;PHOTO</b>, or
+          simply turn <b>Show Photos</b> off.</p>
         </div>
       </details>
 
       <details>
-        <summary>I can't set my custom photo.</summary>
+        <summary>How do I change how the pond looks?</summary>
         <div class="a">
-          <p>Almost always it's a very large image, or one that's still downloading from an online/cloud
-          source. Pick a photo that's already saved on your phone — or snap a quick one with the camera —
-          and try that; local images set instantly.</p>
-          <p>If a big image still won't take, reboot the phone once to clear its memory and try again.</p>
+          <p><span class="path">Settings → SCENE → Koi Pond</span> has your koi's personality
+          (calm to energetic), the reflection, the pond bottom, and the sakura branches and lotus flowers
+          (on or off, and their color). <span class="path">HOME → Presets</span> saves and restores a whole
+          look.</p>
         </div>
       </details>
 
       <details>
-        <summary>What are Themes?</summary>
+        <summary>Can I hide my home-screen icons and just watch the pond?</summary>
         <div class="a">
-          <p>A Theme is a ready-made bundle of settings — a coordinated look you can apply in one tap
-          from the <span class="path">THEMES</span> section. Prefer your own mix? Just set the individual
-          options and skip the themes; nothing is locked.</p>
+          <p>Yes — set double-tap to hide icons under <span class="path">Settings → MOTION → Double Tap</span>,
+          then double-tap the pond. Double-tap again, or press Back or Home, to come back.</p>
         </div>
       </details>
 
       <details>
-        <summary>My wallpaper keeps changing scenes on its own.</summary>
+        <summary>The time of day or sky doesn't match what's outside.</summary>
         <div class="a">
-          <p>That's the double-tap shortcut. When it's set to <b>Change Scene</b>, double-tapping the
-          wallpaper switches scenes — handy, but easy to trigger by accident. Turn it off, or change what a
-          double-tap does, under <span class="path">Settings → CUSTOMIZE → Double&nbsp;Click</span>.</p>
+          <p>The pond follows the real sun — sunrise, daytime, sunset and night — for your location. If it
+          looks off, open <span class="path">Settings → SKY → Time of Day</span> and pick your city or
+          region.</p>
+          <p>Want to set the mood yourself? Turn on <b>Custom Sunrise &amp; Sunset</b> to dial in your own
+          times.</p>
         </div>
       </details>
 
       <details>
-        <summary>How does the weather work? Do you track my location?</summary>
+        <summary>Do you track my location?</summary>
         <div class="a">
-          <p>No tracking. Live weather is <b>off by default</b> and entirely opt-in — and by default it
-          needs no Android permission at all: it estimates your approximate city from your internet
-          connection, or you can simply pick your city from a list.</p>
-          <p>For exact accuracy there's an optional <b>“Local”</b> choice that uses your phone's
-          location. It only works if you select it yourself, Android asks for your permission first, it's
-          <b>city-level only</b> (never GPS-precise), and it's used solely to fetch weather and compute
-          sunrise/sunset — nothing is stored off your device or shared.</p>
-          <p>Forecast data comes from <b>MET Norway</b>, the Norwegian Meteorological Institute.</p>
+          <p>No. By default the app only estimates your approximate city from your internet connection to
+          place the sun, or you can pick your city yourself. An optional “Local” choice uses your phone's
+          city-level location — Android asks your permission first, and only if you choose it. Nothing is
+          stored on any server of ours.</p>
         </div>
       </details>
 
@@ -576,11 +811,9 @@
         <summary>What do you do with my data?</summary>
         <div class="a">
           <p>The short version: there are no accounts, your photos never leave your phone, and we never
-          sell anything about you.</p>
-          <p>Your <b>approximate city</b> (estimated from your connection, or picked by you) is used for the
-          sun and, in the slideshow, the weather forecast. The ads in Settings are served by Unity LevelPlay,
-          which uses your phone's advertising ID like most free apps. Full details are in the
-          <a href="#privacy">Privacy</a> section below.</p>
+          sell anything about you. The ads in Settings are served by Unity LevelPlay, which uses your phone's
+          advertising ID like most free apps. Full details are in the <a href="#privacy">Privacy</a>
+          section below.</p>
         </div>
       </details>
 
@@ -588,124 +821,94 @@
         <summary>What permissions does the app need, and why?</summary>
         <div class="a">
           <p>As few as possible:</p>
-          <p><b>Internet</b> — only for optional live weather and checking for updates.<br>
-          <b>Approximate location</b> — only if <em>you</em> turn on the “Local” weather option; Android
-          asks first, it's city-level, and it's never used in the background.<br>
-          <b>Notifications</b> — only if you opt in to update notices.<br>
-          <b>Billing</b> — for the one-time Remove Ads purchase.</p>
-          <p>Choosing your own photo uses Android's built-in photo picker, so it needs <b>no</b>
-          photos or storage permission. No contacts, no precise or background location, no tracking.</p>
+          <p><b>Internet</b> — for ads in Settings, fish food purchases, and estimating your approximate city
+          to place the sun.<br>
+          <b>Approximate location</b> — only if <em>you</em> choose the “Local” option; Android asks first,
+          and it's city-level.<br>
+          <b>Notifications</b> — only if you allow pond reminders or update notices.<br>
+          <b>Billing</b> — for fish food purchases through Google Play.</p>
+          <p>Choosing your own photos uses Android's built-in photo picker, so it needs <b>no</b> photos or
+          storage permission. No contacts, no precise or background location.</p>
         </div>
       </details>
 
       <details>
-        <summary>The time of day or sky doesn't match what's outside.</summary>
+        <summary>Will I lose my koi if I change phones?</summary>
         <div class="a">
-          <p>By default the scene follows the real sun — sunrise, daytime, sunset and night — for your
-          location. If it looks off, open <span class="path">Settings → CUSTOMIZE → TIME OF DAY</span>
-          and either pick your city, or choose <b>Auto&nbsp;Local</b> so it uses your exact sunrise and
-          sunset times.</p>
-          <p>Want to set the mood yourself instead? Turn on <b>Custom Sunrise &amp; Sunset</b> to dial in
-          your own times, or pick a fixed time of day.</p>
+          <p>Your koi, fish food and settings are saved with your phone's own Google backup. Make sure backup
+          is on: <span class="path">phone Settings → Google → All services → Backup</span> (names vary a
+          little by phone maker). Set up your new phone with the same Google account and your pond comes
+          back.</p>
         </div>
       </details>
 
       <details>
         <summary>The wallpaper doesn't move when I swipe between home screens.</summary>
         <div class="a">
-          <p>Some phone launchers (Samsung's default, among others) don't tell wallpapers about
-          swiping. The app detects this and switches to <b>Manual panning</b> — touch and drag the
-          wallpaper itself to pan it.</p>
-          <p>You can pick your preferred mode any time under
-          <span class="path">Settings → DISPLAY → Camera Panning</span>, and set how many home screens
-          you have there too.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>When I swipe, the view doesn't line up with my home screens.</summary>
-        <div class="a">
-          <p>On launchers that don't report swipes, the wallpaper uses Manual panning and can occasionally
-          drift out of step with your pages. Set the exact number of home screens you have under
-          <span class="path">Settings → DISPLAY → Camera Panning</span> so it snaps to each page — and a
-          quick pan back re-aligns it.</p>
+          <p>Some phone launchers (Samsung's default, among others) don't tell wallpapers about swiping. Pick
+          another mode — like auto panning — under <span class="path">Settings → MOTION → Camera Panning</span>,
+          and set how many home screens you have there too.</p>
         </div>
       </details>
 
       <details>
         <summary>Will a live wallpaper drain my battery?</summary>
         <div class="a">
-          <p>Far less than you'd expect. The wallpaper only renders while it's actually visible — the
-          moment you open an app or the screen turns off, it stops doing work entirely.</p>
-          <p>You can check its usage yourself in <span class="path">System Settings → Battery</span> — in
-          normal use it sits low, typically well under a couple of percent.</p>
-          <p>If you want to trim it further, the <span class="path">PERFORMANCE</span> tab in the
-          wallpaper's settings lets you lower the visual quality and frame rate.</p>
-          <p>One note: your phone's battery screen lists a “screen on” figure next to the wallpaper —
-          that's the cost of the <em>display</em> being on, not the wallpaper's own work.</p>
+          <p>Far less than you'd expect. The wallpaper only works while it's actually visible — the moment
+          you open an app or the screen turns off, it stops.</p>
+          <p>To save even more battery, choose a lower quality setting, or turn off POST FX, under
+          <span class="path">Settings → APP → Performance</span>.</p>
+          <p>One note: your phone's battery screen lists a “screen on” figure — that's the cost of the
+          <em>display</em> being on, not the wallpaper's own work.</p>
         </div>
       </details>
 
       <details>
         <summary>The wallpaper feels slow or stutters.</summary>
         <div class="a">
-          <p>The usual cause is something else on your home screen competing for the phone —
-          busy widgets or a heavy custom launcher can starve the wallpaper of CPU. Try removing widgets
-          one at a time to find the culprit.</p>
-          <p>You can also drop the load in <span class="path">Settings → PERFORMANCE</span>: choose the
-          <b>Low</b> or <b>Medium</b> quality tier for a lighter, smoother render.</p>
+          <p>Busy widgets or a heavy custom launcher can starve the wallpaper of power — try removing
+          widgets one at a time. You can also choose <b>Low</b> or <b>Medium</b> under
+          <span class="path">Settings → APP → Performance</span>.</p>
         </div>
       </details>
 
       <details>
         <summary>Why are there ads?</summary>
         <div class="a">
-          <p>Ads keep the apps free. They only ever appear inside the Settings screens — never on your
-          wallpaper itself.</p>
+          <p>Ads keep the app free. They only appear inside the Settings screens — never on your
+          wallpaper — plus optional videos you choose to watch for fish food.</p>
         </div>
       </details>
 
       <details>
-        <summary>How do I remove the ads — and do I keep it on a new phone?</summary>
+        <summary>I bought fish food but didn't get it.</summary>
         <div class="a">
-          <p>Open <span class="path">Settings → CUSTOMIZE</span> and tap <b>REMOVE ADS</b>. It's a
-          single one-time purchase — no subscription.</p>
-          <p>It's tied to your Google account, so it follows you: reinstall the app or set up a new phone
-          with the same account and Remove Ads comes back automatically. There's no “restore” button to
-          hunt for — just sign in with the same account.</p>
-        </div>
-      </details>
-
-      <details>
-        <summary>I bought Remove Ads but the ads are still showing.</summary>
-        <div class="a">
-          <p>Make sure you're signed in with the <b>same Google account</b> you purchased with, on a solid
-          connection, then fully close and reopen the app so it can re-check with Google Play. It restores
-          automatically — there's no code to enter.</p>
-          <p>Still seeing ads after a reopen? Email us and we'll sort it out.</p>
+          <p>Make sure you're on a solid connection with the same Google account you bought with, then
+          close and reopen Settings so it can check with Google Play again. Still missing? Email us with
+          your Google Play order number and we'll sort it out.</p>
         </div>
       </details>
 
       <details>
         <summary>Is there any sound?</summary>
         <div class="a">
-          <p>No — the wallpapers are silent by design, so they never interrupt your music or make noise
-          in your pocket.</p>
+          <p>No — the wallpaper is silent by design, so it never interrupts your music or makes noise in
+          your pocket.</p>
         </div>
       </details>
 
       <details>
         <summary>What languages are supported?</summary>
         <div class="a">
-          <p>English for now. More languages are on the list — if there's one you'd love to see, drop us
-          a note from the Support section below.</p>
+          <p>English for now. If there's a language you'd love to see, tell us from the Support section
+          below.</p>
         </div>
       </details>
 
       <details>
         <summary>Which phones are supported?</summary>
         <div class="a">
-          <p>Android 8.0 and newer. Live wallpapers aren't available on iOS, Fire tablets, or Fire TV —
+          <p>Android 8.0 and newer. Live wallpapers aren't available on iOS, Fire tablets or Fire TV —
           that's a platform limitation, not an app setting.</p>
         </div>
       </details>
@@ -713,51 +916,49 @@
       <details>
         <summary>I get a black screen, or the wallpaper crashes.</summary>
         <div class="a">
-          <p>This is nearly always the environment rather than the scene. The usual culprits and fixes:</p>
-          <p>• <b>Custom ROM or third-party launcher</b> — test on your phone's stock launcher to rule it
-          out.<br>
+          <p>This is nearly always the environment rather than the app. The usual culprits:</p>
+          <p>• <b>Custom ROM or third-party launcher</b> — test on your phone's stock launcher.<br>
           • <b>Out-of-date Android</b> — update via System Settings → System → System update.<br>
           • <b>Very low free memory</b> — close background apps and heavy widgets.</p>
-          <p>If it persists, the in-app <b>EMAIL&nbsp;SUPPORT</b> button attaches your device details so we
-          can dig in.</p>
+          <p>If it persists, tap <b>SEND&nbsp;DIAGNOSTICS</b> in <span class="path">Settings → APP → Support</span>
+          — it opens an email in your own mail app with your app version, device details, performance numbers
+          and the app's activity log (personal info masked). You can look it over before you press send.</p>
         </div>
       </details>
 
       <details>
         <summary>How do I uninstall the wallpaper?</summary>
         <div class="a">
-          <p>Set a different wallpaper first (some phones won't let you remove the one that's currently
-          live), then uninstall the app the normal way: <span class="path">System Settings → Apps</span>
-          → the app → <b>Uninstall</b>. Or long-press its icon and choose Uninstall.</p>
+          <p>Set a different wallpaper first (some phones won't remove the one that's live), then uninstall
+          the app the normal way: <span class="path">System Settings → Apps</span> → the app →
+          <b>Uninstall</b>. Or long-press its icon and choose Uninstall.</p>
         </div>
       </details>
 
       <details>
         <summary>My payment was declined, or I'd like a refund.</summary>
         <div class="a">
-          <p>Purchases and refunds are handled entirely by Google Play, not by us — so those are quickest
-          to sort out on Google's side. The <a href="#gplay">Google Play help links</a> just below cover
-          declined payments, order history and refunds.</p>
-          <p>If it's about an issue with the app itself, email us and we'll make it right.</p>
+          <p>Purchases and refunds are handled by Google Play, not by us. The
+          <a href="#gplay">Google Play help links</a> just below cover declined payments, order history and
+          refunds. If it's about the app itself, email us and we'll make it right.</p>
         </div>
       </details>
 
       <details>
         <summary>The app won't download or install from Google Play.</summary>
         <div class="a">
-          <p>Downloads are handled by Google Play, and the usual fix is to clear its cache:
-          <span class="path">System Settings → Apps → Google Play Store → Storage</span> → Clear cache
-          (then Clear data if needed), then reboot and try again on a solid connection. The
-          <a href="#gplay">Google Play help links</a> above cover the rest.</p>
+          <p>Downloads are handled by Google Play; the usual fix is
+          <span class="path">System Settings → Apps → Google Play Store → Storage</span> → Clear cache, then
+          reboot and try again on a solid connection. The <a href="#gplay">Google Play help links</a> below
+          cover the rest.</p>
         </div>
       </details>
 
       <details>
         <summary>I found a bug or have a suggestion.</summary>
         <div class="a">
-          <p>Please tell us — a lot of what ships comes straight from user feedback. The fastest route is
-          the <b>EMAIL&nbsp;SUPPORT</b> button in the app (Settings → MORE), which attaches your app
-          version and device details automatically, so we can get straight to it. Or email
+          <p>Please tell us — a lot of what ships comes from user feedback. The fastest route is
+          <b>EMAIL&nbsp;SUPPORT</b> in <span class="path">Settings → APP → Support</span>, or email
           <a href="mailto:support@wanderscene.com">support@wanderscene.com</a>.</p>
         </div>
       </details>
@@ -794,13 +995,19 @@
   <section id="support">
     <div class="support-card">
       <p class="kicker display">Support</p>
-      <h2 class="display">Stuck? A human will help.</h2>
+      <div class="support-head">
+        <span class="support-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+          <circle cx="12" cy="9" r="3.6"/><path d="M5.5 20.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/>
+          <path d="M4.5 10.5V9a7.5 7.5 0 0 1 15 0v1.5"/><rect x="3" y="9.5" width="2.6" height="4.2" rx="1.1"/><rect x="18.4" y="9.5" width="2.6" height="4.2" rx="1.1"/>
+          <path d="M19.7 13.7c0 1.6-1.4 2.6-3.6 2.8"/></svg></span>
+        <h2 class="display">Stuck? A human will help.</h2>
+      </div>
       <p>Email us and we'll get back to you — usually within a couple of days.</p>
       <div class="btn-row">
         <a class="btn btn-solid" href="mailto:support@wanderscene.com">support@wanderscene.com</a>
       </div>
-      <div class="tip"><b>Fastest route:</b> the <b>EMAIL&nbsp;SUPPORT</b> button inside the app
-      (Settings → MORE tab). It attaches your app version and device details automatically, so everything
+      <div class="tip"><b>Fastest route:</b> <b>EMAIL&nbsp;SUPPORT</b> or <b>SEND&nbsp;DIAGNOSTICS</b> inside the
+      app (Settings → APP → Support). They include your app version and device details, so everything
       below is already filled in for you.</div>
 
       <p class="support-ask-lead">Emailing us directly instead? Please include these — it lets us fix it on
@@ -819,14 +1026,14 @@
     <p class="kicker display">Privacy</p>
     <h2 class="display">Privacy Policy</h2>
     <div class="privacy-note">
-    <p><em>Effective November 29, 2026.</em> This policy covers the live wallpaper apps published on Google
+    <p><em>Effective December 1, 2026.</em> This policy covers the live wallpaper apps published on Google
     Play by <b>WanderScene LLC</b> (“WanderScene”, “we”), including <b>WanderScene 3D Slideshow</b> and
-    <b>WanderScene Koi Pond</b>. In plain words:
+    <b>WanderScene Koi Live Wallpaper</b>. In plain words:
     we don’t run accounts, we don’t have our own servers that collect your data, and we never sell
     anything about you. The parts below explain the few things that do leave your phone, and why.</p>
 
     <h3>Your photos</h3>
-    <p>Photos you pick for a wallpaper (the slideshow, or the reflection and floating photos in Koi Pond)
+    <p>Photos you pick for a wallpaper (the slideshow, or the reflection and floating photos in Koi Live Wallpaper)
     are copied into the app’s own storage on your phone so the wallpaper can show them. They are never
     uploaded or shared. Uninstalling the app deletes them.</p>
 
@@ -840,7 +1047,7 @@
     <h3>Weather (WanderScene 3D Slideshow)</h3>
     <p>Live weather sends your approximate location (rounded coordinates) to a forecast service — MET
     Norway, the U.S. National Weather Service (weather.gov) or Open-Meteo — to get the forecast. Nothing
-    else about you is sent. WanderScene Koi Pond has no weather and does not do this.</p>
+    else about you is sent. WanderScene Koi Live Wallpaper has no weather and does not do this.</p>
 
     <h3>Ads</h3>
     <p>The apps are free and show ads in the Settings screens, plus optional “watch a video” rewards. Ads
@@ -850,16 +1057,16 @@
     may use it for personalized advertising. This is governed by their own policies, including the
     <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Unity
     Game Player and App User Privacy Policy</a>. You can reset or delete your advertising ID, or opt out of
-    personalized ads, in your phone’s Settings &gt; Privacy &gt; Ads.</p>
+    personalized ads, in your phone’s Settings → Privacy → Ads.</p>
 
     <h3>Purchases</h3>
-    <p>Items you buy in the apps (such as fish food in Koi Pond) are paid through <b>Google Play</b>. Google
+    <p>Items you buy in the apps (such as fish food in Koi Live Wallpaper) are paid through <b>Google Play</b>. Google
     handles your payment details; we never see them. We only receive confirmation that a purchase was made,
     so the app can deliver it. See the
     <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
 
     <h3>Backup</h3>
-    <p>Android may back up the app’s data (your settings, and in Koi Pond your koi, their names and
+    <p>Android may back up the app’s data (your settings, and in Koi Live Wallpaper your koi, their names and
     progress) to your own Google account, so it comes back on a new phone or after a reinstall. That backup
     is made and stored by Google under your account, not by us, and you can turn it off in your phone’s
     backup settings.</p>
@@ -869,9 +1076,14 @@
     turn them off in the app’s Settings or in Android’s notification settings.</p>
 
     <h3>Downloads</h3>
-    <p>The apps download optional content (text packs, and in the slideshow an on-device photo-depth model)
-    from this website. Nothing about you is sent with these beyond what any web request carries (such as
-    your IP address).</p>
+    <p>WanderScene 3D Slideshow downloads optional content (text packs and an on-device photo-depth model)
+    from this website. WanderScene Koi Live Wallpaper downloads nothing from it. Nothing about you is sent
+    with these beyond what any web request carries (such as your IP address).</p>
+
+    <h3>Support emails</h3>
+    <p>EMAIL SUPPORT and SEND DIAGNOSTICS in the app open an email in your own mail app. Nothing is sent
+    until you press send. SEND DIAGNOSTICS adds your app version, device model, performance numbers and the
+    app’s activity log, with personal information masked. We use it only to answer you and fix the problem.</p>
 
     <h3>Children</h3>
     <p>The apps are not directed to children under 13, and we do not knowingly collect personal information
@@ -879,7 +1091,8 @@
 
     <h3>Your choices and deleting data</h3>
     <p>There is no account. Everything the app stores (settings, photos, your koi) stays on your phone and
-    is removed when you uninstall the app. Cloud saves can be deleted from your Google Play Games account.
+    is removed when you uninstall the app. Your phone's Google backup of the app (see Backup above) is
+    managed in your Google account and phone settings.
     For data held by ad networks, use your phone’s ad settings above or the networks’ own policies.</p>
 
     <h3>Changes and contact</h3>
@@ -892,7 +1105,7 @@
 <footer>
   <div class="foot-inner">
     <span>© 2026 WanderScene LLC</span>
-    <span>Weather data: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> —
+    <span>Weather data (3D Slideshow): <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> —
       <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></span>
     <a href="#privacy">Privacy Policy</a>
   </div>
@@ -998,18 +1211,58 @@
       var b = document.createElement("button");
       b.setAttribute("role", "tab");
       b.setAttribute("aria-label", "Preview " + (idx + 1));
-      b.addEventListener("click", function () { show(idx, true); });
+      // 2026-12-04 (Jeff: "if you click on the breadcrumb trail to select a video...it should only play once and
+      // move on"): a dot pick plays that clip from the start ONCE, then the rotation carries on - no settle hold, and
+      // the clicked dot drops its mouse focus (keyboard focus still holds, see held()).
+      b.addEventListener("click", function (e) { show(idx, false); if (e.detail > 0) b.blur(); });
       dotsWrap.appendChild(b);
       return b;
     });
 
+    // 2026-12-01: each clip starts from its first frame as its phone flies in; the caption under the phones swaps
+    // with the slide. 2026-12-04 (Jeff: "it should take into account the video length"): the phone now stays until
+    // ITS clip has played through once (clips are 5-15 s), instead of a fixed 4.5 s that cut the longer ones off.
+    // HOLD_MS is only the fallback for a slide whose clip never loads, and the settle time after a tap/drag.
+    // 2026-12-04 (Jeff: "the videos loop randomly before moving onto the next"): the clips no longer LOOP while the
+    // rotation runs - the video's own "ended" event moves to the next phone, so each clip plays exactly once, cleanly.
+    // While something holds the rotation (hover, keyboard focus, a recent tap) the clip restarts from the top instead.
+    // Reduced motion (no rotation) keeps the HTML loop.
+    var HOLD_MS = 4500;
+    var caption = document.getElementById("hero-caption"), capTimer = null, shownAt = Date.now();
+    function held() {
+      // hover holds only over the PHONE (watching it), not over the dots row; focus holds only for the keyboard
+      var ae = document.activeElement, kbFocus = false;
+      try { kbFocus = root.contains(ae) && ae.matches(":focus-visible"); } catch (e) { kbFocus = root.contains(ae); }
+      return document.hidden || (canHover && vp.matches(":hover")) || kbFocus ||
+             Date.now() - lastInteraction < HOLD_MS;
+    }
+    if (!reduced && n > 1) slides.forEach(function (s, idx) {
+      var v = s.querySelector("video"); if (!v) return;
+      v.loop = false;
+      v.addEventListener("ended", function () {
+        if (idx !== cur) return;
+        if (!held()) { show(cur + 1); return; }
+        shownAt = Date.now();                                   // held: play it again from the start
+        try { v.currentTime = 0; v.play().catch(function () {}); } catch (e) {}
+      });
+    });
     function paint() {
+      shownAt = Date.now();
       dots.forEach(function (d, idx) { d.setAttribute("aria-selected", idx === cur ? "true" : "false"); });
       bgs.forEach(function (b, idx) { b.classList.toggle("active", idx === cur); });
       slides.forEach(function (s, idx) {
         var v = s.querySelector("video"); if (!v) return;
-        try { if (idx === cur) v.play().catch(function () {}); else v.pause(); } catch (e) {}
+        try {
+          if (idx === cur) { if (v.preload === "none") v.preload = "auto"; v.currentTime = 0; v.play().catch(function () {}); }
+          else v.pause();
+        } catch (e) {}
       });
+      if (caption) {
+        var text = slides[cur].getAttribute("data-caption") || "";
+        caption.classList.add("fading");
+        clearTimeout(capTimer);
+        capTimer = setTimeout(function () { caption.textContent = text; caption.classList.remove("fading"); }, reduced ? 0 : 250);
+      }
     }
 
     function show(next, user) {
@@ -1030,16 +1283,20 @@
       paint();
     }
 
-    // The watchdog: every condition is queried LIVE at tick time, so a missed event can delay one
-    // cycle at most — it can never permanently kill the rotation.
+    // The watchdog is now only the SAFETY NET: normally the clip's "ended" event advances (above). If a clip
+    // stalls or never loads, this still moves on - every condition is queried LIVE at tick time, so a missed
+    // event can delay one cycle at most and can never permanently kill the rotation.
     setInterval(function () {
       if (reduced || n < 2) return;
-      if (document.hidden) return;                                   // tab in background
-      if (canHover && root.matches(":hover")) return;                // desktop: reading/watching — hold
-      if (root.contains(document.activeElement)) return;             // keyboard focus on a dot — hold
-      if (Date.now() - lastInteraction < 4500) return;               // just tapped/dragged — settle first
+      if (held()) return;                                            // background tab / hover / focus / just tapped
+      var v = slides[cur].querySelector("video"), d = v ? v.duration : NaN;
+      if (v && !v.paused && !v.ended && !v.error) {                  // still playing normally - "ended" will advance
+        if (!(isFinite(d) && d > 0) || Date.now() - shownAt < d * 1000 + 3000) return;
+      } else if (v && !v.error && Date.now() - shownAt < ((isFinite(d) && d > 0) ? d * 1000 + 3000 : HOLD_MS * 2)) {
+        return;                                                      // loading / buffering - give it time
+      }
       show(cur + 1);
-    }, 4500);
+    }, 250);
 
     // Swipe / drag: a horizontal flick advances (left = next, right = previous). The phones no longer
     // track the finger 1:1 — the fly animation owns the motion — so a flick is a discrete advance.
