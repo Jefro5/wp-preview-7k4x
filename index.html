@@ -11,6 +11,8 @@
 <script>
   // The old privacy link (/#privacy) is sent on to the stand-alone privacy page.
   if (location.hash === "#privacy") location.replace("privacy.html");
+  // The apps' FAQ / HELP button opens /#faq: sent on to the FAQ on the real page (no visible link to it here).
+  if (location.hash === "#faq") location.replace("home.html#faq");
 </script>
 <style>
   :root { --bg: #0B0F17; --text: #EAF0F7; --muted: #8A97AB; --accent: #7CD6E6; --amber: #F0B77B; --edge: #1D2637; }
