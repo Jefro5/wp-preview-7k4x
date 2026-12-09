@@ -1,8 +1,8 @@
 {
   "version": 1,
   "packs": [
-    { "id": "quotes", "file": "quotes.txt", "title": "Inspirational Quotes", "rev": 8, "url": "https://jefro5.github.io/wp-preview-7k4x/packs/quotes.txt", "sha256": "b3f1f9c4ae60bed6de8067c10388632639e19d5cf4f9018cad07790e189a2aa8", "bytes": 22040 },
-    { "id": "jokes", "file": "jokes.txt", "title": "Jokes", "rev": 5, "url": "https://jefro5.github.io/wp-preview-7k4x/packs/jokes.txt", "sha256": "6f9337bda7d971234bfa63275fb1be9cad9ba2553586d1fd9e64067601215edc", "bytes": 5715 },
-    { "id": "bible_verses", "file": "bible_verses.txt", "title": "Bible Verses", "rev": 5, "url": "https://jefro5.github.io/wp-preview-7k4x/packs/bible_verses.txt", "sha256": "835831b84de79edf752cecafa16d0126aba3f9c8b7e235de32df1ebb47a8e8c6", "bytes": 12510 }
+    { "id": "quotes", "file": "quotes.txt", "title": "Inspirational Quotes", "rev": 8, "url": "https://wanderscene.com/packs/quotes.txt", "sha256": "b3f1f9c4ae60bed6de8067c10388632639e19d5cf4f9018cad07790e189a2aa8", "bytes": 22040 },
+    { "id": "jokes", "file": "jokes.txt", "title": "Jokes", "rev": 5, "url": "https://wanderscene.com/packs/jokes.txt", "sha256": "6f9337bda7d971234bfa63275fb1be9cad9ba2553586d1fd9e64067601215edc", "bytes": 5715 },
+    { "id": "bible_verses", "file": "bible_verses.txt", "title": "Bible Verses", "rev": 5, "url": "https://wanderscene.com/packs/bible_verses.txt", "sha256": "835831b84de79edf752cecafa16d0126aba3f9c8b7e235de32df1ebb47a8e8c6", "bytes": 12510 }
   ]
 }
